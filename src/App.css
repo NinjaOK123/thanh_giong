@@ -1,0 +1,382 @@
+.game-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.sidebar {
+  width: 300px;
+  background-color: var(--panel-bg);
+  border-right: 2px solid rgba(244, 232, 211, 0.1);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  z-index: 10;
+  overflow-y: auto;
+}
+
+/* Custom Scrollbar for Sidebar */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2); 
+  border-radius: 10px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: var(--accent-gold); 
+  border-radius: 10px;
+}
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #f39c12; 
+}
+
+.resource-board {
+  margin-bottom: 20px;
+  padding: 15px;
+}
+
+.resource-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.resource-item.gold { color: var(--accent-gold); }
+.resource-item.iron { color: var(--iron-color); }
+
+.shop-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 1;
+}
+
+.shop-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 8px;
+  cursor: grab;
+  transition: background 0.2s;
+  border: 1px solid transparent;
+}
+
+.shop-item:hover {
+  background: rgba(0,0,0,0.4);
+  border-color: var(--accent-gold);
+}
+
+.shop-item:active {
+  cursor: grabbing;
+}
+
+.shop-item-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--accent-gold);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a140f;
+}
+
+.shop-item-info h3 {
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  color: var(--text-main);
+}
+
+.shop-item-info p {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* Main Battlefield area */
+.battlefield {
+  flex: 1;
+  position: relative;
+  background-color: var(--grass-color);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The Grid Map */
+.grid-map {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  background: rgba(0,0,0,0.1);
+  touch-action: none; /* for dragging functionality */
+  border: 4px solid var(--panel-bg);
+  border-radius: 12px;
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+}
+
+/* A single cell in the grid */
+.grid-cell {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 1px dashed rgba(255,255,255,0.05);
+  transition: background 0.2s;
+}
+
+.grid-cell.path {
+  background-color: var(--path-color);
+  border: none;
+}
+
+.grid-cell.hovered {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Dragging visual */
+.dragging-preview {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.8;
+  transform: translate(-50%, -50%);
+}
+
+/* Game Entities */
+.entity-base {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tower {
+  width: 32px;
+  height: 32px;
+  background: #3498db;
+  z-index: 5;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  color: white;
+  font-weight: bold;
+}
+
+.tower.farmer { background: #d35400; }
+.tower.blacksmith { background: #7f8c8d; }
+.tower.bamboo { background: #27ae60; }
+
+.enemy {
+  width: 24px;
+  height: 24px;
+  background: var(--blood-red);
+  z-index: 4;
+  /* transition is removed because position is controlled by requestAnimationFrame */
+}
+
+/* Healthbar */
+.health-bar-container {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 4px;
+  background: #000;
+  border-radius: 2px;
+}
+
+.health-bar-fill {
+  height: 100%;
+  background: #2ecc71;
+  border-radius: 2px;
+}
+
+/* Bullet */
+.bullet {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #f1c40f;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  box-shadow: 0 0 5px #f1c40f;
+}
+
+/* Drop (Resource Particle) */
+.drop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  animation: floatUp 2s ease-out forwards;
+  pointer-events: none;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+@keyframes floatUp {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -100px) scale(1.5); opacity: 0; }
+}
+
+/* Thanh Nuôi Gióng */
+.giong-progress-container {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 40px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 20px;
+  border: 2px solid var(--accent-gold);
+  overflow: hidden;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+}
+
+.giong-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #c93636, var(--accent-gold));
+  transition: width 0.3s ease-out;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 15px;
+  color: #000;
+  font-weight: 900;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.giong-label {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  color: var(--text-main);
+  font-weight: 900;
+  pointer-events: none;
+  text-shadow: 1px 1px 2px black;
+}
+
+/* Main Base */
+.main-base {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: var(--accent-gold);
+  border-radius: 8px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px var(--accent-gold);
+}
+
+.main-base.damage-flash {
+  animation: flashRed 0.2s ease-out;
+}
+
+@keyframes flashRed {
+  0% { background-color: var(--blood-red); box-shadow: 0 0 50px red; transform: scale(1.1); }
+  100% { background-color: var(--accent-gold); outline: 0; box-shadow: 0 0 30px var(--accent-gold); transform: scale(1); }
+}
+
+/* End Game Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.overlay h1 {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  color: var(--accent-gold);
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.shop-item.locked {
+  opacity: 0.5;
+  filter: grayscale(1);
+  cursor: not-allowed;
+}
+.shop-item.locked:active {
+  cursor: not-allowed;
+}
+
+.active-tool {
+  box-shadow: 0 0 15px 5px var(--accent-gold);
+  transform: scale(1.05);
+}
+
+.invalid-pos {
+  filter: hue-rotate(180deg) blur(2px) !important;
+  opacity: 0.8 !important;
+}
+
+.environmental-bg {
+  position: relative;
+}
+.environmental-bg::before {
+  content: '🏡  🌳    🌳  🏡';
+  position: absolute;
+  top: 100px;
+  left: 200px;
+  font-size: 50px;
+  opacity: 0.3;
+  letter-spacing: 50px;
+  pointer-events: none;
+}
+.environmental-bg::after {
+  content: '🌳      ⛩️      🏡';
+  position: absolute;
+  bottom: 80px;
+  left: 300px;
+  font-size: 60px;
+  opacity: 0.3;
+  letter-spacing: 120px;
+  pointer-events: none;
+}
+
+@keyframes wipeFlash {
+  0% { opacity: 0; background: red; }
+  20% { opacity: 1; background: white; }
+  100% { opacity: 1; background: radial-gradient(circle, rgba(231, 76, 60,1) 0%, rgba(241, 196, 15,0) 100%); }
+}
+
+.giong-wipe-anim {
+  animation: giongCharge 2s forwards;
+}
+@keyframes giongCharge {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  30% { transform: translate(-100px, -50%) scale(1.5) rotate(-10deg); }
+  100% { transform: translate(-1500px, -50%) scale(2) rotate(15deg); }
+}
+
+.fear-anim {
+  animation: shakeFear 0.1s infinite;
+}
+@keyframes shakeFear {
+  0% { transform: translateX(0); filter: brightness(2); }
+  50% { transform: translateX(5px); filter: brightness(10); }
+  100% { transform: translateX(-5px); filter: brightness(0); }
+}

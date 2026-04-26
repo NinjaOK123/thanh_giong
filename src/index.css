@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
+
+:root {
+  --bg-color: #2b2118;
+  --panel-bg: #3d2f23;
+  --text-main: #f4e8d3;
+  --accent-gold: #e6b325;
+  --accent-red: #c93636;
+  --accent-green: #4d7a36;
+  --iron-color: #8c9096;
+  --blood-red: #8f1b1b;
+  --path-color: #5c4735;
+  --grass-color: #3b4e28;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  overflow: hidden; /* Prevent scrolling */
+  user-select: none; /* Prevent text selection while playing */
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(61, 47, 35, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(244, 232, 211, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.title-text {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.btn {
+  background: linear-gradient(145deg, var(--accent-gold), #b38812);
+  color: #1a140f;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+  text-transform: uppercase;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(230, 179, 37, 0.4);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
